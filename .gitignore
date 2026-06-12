@@ -1,0 +1,5 @@
+build/
+.gradle/
+.idea/
+*.zip
+gradle/wrapper/gradle-wrapper.jar
