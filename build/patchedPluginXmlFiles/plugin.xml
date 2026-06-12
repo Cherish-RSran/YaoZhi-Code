@@ -1,0 +1,57 @@
+<idea-plugin>
+  <id>com.yaozhi.code</id>
+  <name>yaozhi-code</name>
+  <version>0.1.60-223</version>
+  <icon>/META-INF/pluginIcon.png</icon>
+  <vendor email="rsran@blog.csdn.net" url="https://rsran.blog.csdn.net">Cherish-RSran</vendor>
+  <idea-version since-build="223" until-build="243.*" />
+  <depends>com.intellij.modules.platform</depends>
+  <description><![CDATA[<h1>🚀 yaozhi-code — AI 代码助手</h1>
+        <p><b>yaozhi-code</b> 是一款 <b>JetBrains IDE AI 编程助手插件</b>，支持<b>AI 智能对话</b>，可在 <b>OpenAI / Anthropic Claude / DeepSeek / 自定义 API</b> 之间自由切换。</p>
+        <hr>
+        <h2>✨ 核心功能</h2>
+        <ul>
+            <li>💬 <b>AI 智能对话</b> — 流式输出 + 代码块高亮 + 复制 + 插入编辑器</li>
+            <li>🔀 <b>多模型切换</b> — OpenAI / Anthropic / DeepSeek / 自定义 API</li>
+            <li>🔍 <b>右键菜单</b> — 解释代码、生成注释、查找 Bug、生成测试、优化代码</li>
+            <li>📝 <b>自定义系统提示词 + 常用语</b></li>
+            <li>📥 <b>对话导出 Markdown</b></li>
+            <li>🔄 <b>消息重新生成</b></li>
+            <li>📋 <b>历史会话管理</b></li>
+        </ul>
+        <hr>
+        <h2>ℹ️ 信息</h2>
+        <ul>
+            <li><b>供应商:</b> Cherish-RSran</li>
+            <li><b>版本:</b> 0.1.60-223</li>
+            <li><b>博客:</b> <a href="https://rsran.blog.csdn.net">rsran.blog.csdn.net</a></li>
+        </ul>]]></description>
+  <change-notes><![CDATA[<h3>v0.1.60-223</h3>
+        <ul>
+            <li>🚀 首次发布：AI 智能对话 + 右键菜单</li>
+            <li>💬 流式对话 + 代码块高亮 + 复制 + 插入编辑器</li>
+            <li>🔀 多模型：OpenAI / Anthropic / DeepSeek / 自定义</li>
+            <li>🔍 右键菜单：解释/注释/Bug/测试/优化</li>
+            <li>📝 自定义提示词 + 常用语</li>
+            <li>📥 Markdown 导出 + 历史会话管理</li>
+            <li>🔄 消息重新生成</li>
+        </ul>]]></change-notes>
+  <extensions defaultExtensionNs="com.intellij">
+    <applicationService serviceImplementation="com.hypercode.settings.SettingsState" />
+    <projectService serviceImplementation="com.hypercode.chat.ChatService" />
+    <applicationConfigurable instance="com.hypercode.settings.SettingsConfigurable" id="com.hypercode.settings" displayName="yaozhi-code" />
+    <postStartupActivity implementation="com.hypercode.HyperCodePlugin" />
+    <toolWindow id="yaozhi-code Chat" secondary="false" anchor="right" icon="/icons/pluginIcon.png" factoryClass="com.hypercode.chat.ChatToolWindowFactory" />
+    <notificationGroup id="HyperCode" displayType="BALLOON" />
+  </extensions>
+  <actions>
+    <group id="HyperCode.ContextMenu" text="yaozhi-code AI" popup="true" icon="AllIcons.Actions.Annotate">
+      <add-to-group group-id="EditorPopupMenu" anchor="first" />
+      <action id="HyperCode.ExplainCode" class="com.hypercode.actions.ExplainCodeAction" text="解释代码" />
+      <action id="HyperCode.GenerateComment" class="com.hypercode.actions.GenerateCommentAction" text="生成注释" />
+      <action id="HyperCode.FindBugs" class="com.hypercode.actions.FindBugsAction" text="查找 Bug" />
+      <action id="HyperCode.GenerateTest" class="com.hypercode.actions.GenerateTestAction" text="生成单元测试" />
+      <action id="HyperCode.OptimizeCode" class="com.hypercode.actions.OptimizeCodeAction" text="优化代码" />
+    </group>
+  </actions>
+</idea-plugin>

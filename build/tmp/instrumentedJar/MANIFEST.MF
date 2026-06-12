@@ -1,0 +1,9 @@
+Manifest-Version: 1.0
+Created-By: Gradle 8.3
+Build-JVM: 21.0.10 (Oracle Corporation 21.0.10+8-LTS-217)
+Version: 0.1.60-223
+Build-Plugin: Gradle IntelliJ Plugin
+Build-Plugin-Version: 1.17.4
+Build-OS: Windows 10 10.0 amd64
+Build-SDK: IC-2022.3
+
